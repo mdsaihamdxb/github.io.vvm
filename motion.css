@@ -1,0 +1,275 @@
+/* Motion and light. All page artwork lives locally. */
+:root{
+  --ease:cubic-bezier(.18,.84,.25,1);
+  --dock:58px;
+  --edge:max(5vw, (100vw - 1480px)/2);
+  --safe:max(22px,env(safe-area-inset-bottom));
+  --green:#43eb90
+}
+body{isolation:isolate}
+header .bar{position:relative}
+header .readTrack{position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,#1870d0,#6aeaff 85%,#edffff);box-shadow:0 0 11px #18c7ff;transform:scaleX(0);transform-origin:left;pointer-events:none}
+nav a:after{content:"";position:absolute;bottom:2px;left:50%;width:22px;height:2px;transform:translateX(-50%) scaleX(0);transition:transform .32s var(--ease);background:var(--red)}
+nav a:hover:after,nav a.current:after{transform:translateX(-50%) scaleX(1)}
+nav.open{animation:menuIn .28s var(--ease)}
+@keyframes menuIn{from{opacity:0;clip-path:inset(0 0 100%)}to{opacity:1;clip-path:inset(0)}}
+.brand img{transition:filter .3s,transform .45s var(--ease)}
+.brand:hover img{filter:drop-shadow(0 0 9px #84d4ff66);transform:rotateY(25deg)}
+/* The orbital paths move with the product. Thin marks pass behind it. */
+.showcase{--orbit:#87eeff;--tint:0deg;background:#030812}
+.showcase[data-slide="1"]{--orbit:#ffd4ad;--tint:174deg}
+.showcase[data-slide="2"]{--orbit:#e2c3ff;--tint:54deg}
+.sky,.aura,.featured:before{transition:filter 1s ease;filter:hue-rotate(var(--tint))}
+.showcase .aura{opacity:.65}
+.halo{pointer-events:none;position:absolute;top:50%;left:50%;translate:-50% -50%;width:195%;aspect-ratio:8/5;color:var(--orbit);transition:color .7s,rotate 1.2s var(--ease);animation:orbitIn 1.2s .15s var(--ease) backwards}
+.showcase[data-slide="1"] .halo{rotate:27deg}
+.showcase[data-slide="2"] .halo{rotate:-17deg}
+.traces{width:100%;height:100%;display:block;overflow:visible;animation:sway 10s ease-in-out infinite alternate}
+.trace,.runner{vector-effect:non-scaling-stroke;stroke:url(#tail);stroke-width:1.1;opacity:.72}
+.trace.fine{opacity:.42}
+.trace.thin{stroke-width:.85;opacity:.38}
+.runner{stroke:currentColor;opacity:.97;stroke-width:2.2;animation:charge 5.5s linear infinite;}
+.runner.fleck{stroke:white;stroke-width:4;stroke-dashoffset:-64;animation-name:glint}
+.runner.back{animation:charge 7s -3s linear reverse infinite;stroke-width:1.3}
+@keyframes orbitIn{from{scale:.5;rotate:-40deg;opacity:0}}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes charge{to{stroke-dashoffset:-1000}}
+@keyframes glint{to{stroke-dashoffset:-1064}}
+.skyTrails{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.skyTrails i{position:absolute;top:11%;left:64%;width:clamp(60px,10vw,150px);height:1px;background:linear-gradient(90deg,white, var(--orbit) 4%,transparent);box-shadow:-6px 0 12px #67d9ff55;rotate:-31deg;opacity:0;animation:comet 10s 1s infinite}
+.skyTrails i:before{content:"";position:absolute;width:3px;height:3px;top:-1px;left:0;border-radius:50%;background:white;box-shadow:0 0 9px 2px var(--orbit)}
+.skyTrails i:nth-child(2){left:92%;top:16%;animation-delay:4.7s;animation-duration:13s}
+.skyTrails i:nth-child(3){left:30%;top:13%;animation-delay:2s;animation-duration:8s}
+@keyframes comet{0%{transform:translateX(70%) scaleX(.25);opacity:0}3%{opacity:1}12%,100%{transform:translateX(-215%) scaleX(1.2);opacity:0}}
+.lightPool{position:absolute;pointer-events:none;top:83.4%;left:50%;width:min(42vw,68svh);aspect-ratio:7.8;translate:-50% -50%;color:var(--orbit);transform:translateY(calc(var(--travel)*.32));transition:color .7s;mix-blend-mode:screen;animation:toolsIn 1s .3s backwards}
+.lightPool:before{content:"";position:absolute;inset:17%;border-radius:100%;background:radial-gradient(ellipse,currentColor 0,transparent 68%);opacity:.48;filter:blur(4px)}
+.lightPool i{position:absolute;inset:0;border-radius:100%;border:1px solid;box-shadow:0 0 6px currentColor,inset 0 0 6px currentColor;animation:rings 5.4s linear infinite;opacity:.3}
+.lightPool i:nth-child(2){animation-delay:-1.8s}
+.lightPool i:nth-child(3){animation-delay:-3.6s}
+@keyframes rings{0%{scale:.21;opacity:0}29%{opacity:.67}100%{scale:1.06;opacity:0}}
+.showcase.offstage *,.showcase.offstage *:before,.showcase.offstage *:after,
+body:has(dialog[open]) .showcase *, body:has(dialog[open]) .showcase *:after{animation-play-state:paused!important}
+/* Slideshow navigation and the WhatsApp launcher share the same baseline. */
+.heroTools{bottom:max(5.5%,var(--safe))}
+.controlBlock{margin-right:calc(var(--dock) + 40px)}
+.controls{gap:9px}
+.controls button{position:relative;width:47px;height:47px;transition:background .25s,border-color .25s,scale .24s}
+.controls button:active{scale:.91}
+#cycle svg{width:19px;height:19px;stroke-width:3}
+#cycle .playGlyph{display:none;fill:currentColor;stroke-width:1}
+#cycle.stopped .playGlyph{display:block}
+#cycle.stopped .pauseGlyph{display:none}
+.progress{margin:0 3px 13px}
+.progress i{box-shadow:0 0 9px var(--red);background:linear-gradient(90deg,var(--orbit),#f4ffff)}
+.showcase.paused .progress i{transform:scaleX(1);box-shadow:none;opacity:.48}
+.showcase.paused :is(.featured,.rockfield span,.traces,.runner,.aura,.lightPool i,.skyTrails i,.dust b),
+.showcase.paused .featured:after,.showcase.paused .mouse:before{animation-play-state:paused}
+#cycle.stopped{border-color:var(--red);color:var(--red);background:#061827e6}
+/* A low-contrast night sky carries the theme past the hero. */
+.spaceDust{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 15% 30%,#07609620,transparent 66%)}
+.spaceDust:before,.spaceDust:after{content:"";position:absolute;inset:-100px;background-image:radial-gradient(1px 1px at 25px 58px,#80c8f6,transparent),radial-gradient(1.5px 1.5px at 208px 121px,#a6e6ff,transparent),radial-gradient(1px 1px at 90px 186px,#b9d7ec,transparent);background-size:276px 211px;opacity:.43;animation:stars 30s linear infinite alternate}
+.spaceDust:after{background-size:337px 305px;opacity:.33;animation-duration:17s;animation-direction:alternate-reverse}
+@keyframes stars{to{transform:translate3d(46px,-96px,0)}}
+.catalogGlow{position:absolute;z-index:-1;overflow:hidden;inset:0 0 auto;height:500px;pointer-events:none;mask-image:linear-gradient(black,transparent)}
+.catalogGlow:before,.catalogGlow:after{content:"";position:absolute;width:110%;height:118%;border:1px solid #72dfff40;border-radius:50%;right:-20%;bottom:48%;rotate:-14deg;box-shadow:0 4px 55px #298ec236;animation:arcDrift 11s ease-in-out infinite alternate}
+.catalogGlow:after{right:-18%;bottom:44%;border-style:dashed;opacity:.48;animation-direction:alternate-reverse}
+@keyframes arcDrift{to{transform:translate(4%,6%) rotate(6deg)}}
+.about,.contact{position:relative}
+.lightLine{position:absolute;top:-1px;left:0;right:0;height:1px;overflow:hidden}
+.lightLine:before{content:"";position:absolute;inset:0 auto 0 0;width:30%;background:linear-gradient(90deg,transparent,#75e9ff 80%,white,transparent);animation:lineFlow 6s ease-in-out infinite}
+.contact .lightLine:before{animation-direction:reverse}
+@keyframes lineFlow{0%{transform:translateX(-105%)}85%,100%{transform:translateX(337%)}}
+.catHeading,.categoryPicker,.meta,.chosenRow{animation:liftIn .62s var(--ease) backwards}
+.meta{animation-delay:.09s}
+.product{animation:none}
+.enter:not(.inView):not(:focus-within){opacity:0;transform:translateY(22px)}
+.inView{animation:liftIn .62s var(--stagger,0ms) var(--ease) backwards}
+.photo.inView{animation:expose .95s var(--ease) backwards}
+@keyframes liftIn{from{transform:perspective(850px) translateY(28px) rotateX(-7deg) scale(.98);opacity:0}}
+@keyframes expose{from{clip-path:inset(0 100% 0 0 round 16px);opacity:0}to{clip-path:inset(0 round 16px);opacity:1}}
+.photo:after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-100%);background:linear-gradient(105deg,transparent 22%,#dffaff66,transparent 65%)}
+.photo.inView:after{animation:shine 1.3s .15s}
+@keyframes shine{to{transform:translateX(105%)}}
+.tile,.product{transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:translate .36s,transform .36s var(--ease),border-color .28s,box-shadow .28s}
+.tile:before,.product:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(175px circle at var(--mx,50%) var(--my,50%),#c4f7ff61,transparent);opacity:0;pointer-events:none;transition:opacity .28s}
+.tile.lit:before,.product.lit:before{opacity:1}
+.tile.lit,.product.lit{translate:0 -5px;border-color:var(--red);box-shadow:0 12px 40px #0088ff23}
+.tile img{object-fit:contain}
+.more{transition:rotate .35s,background .35s,color .35s}
+.product:is(:hover,:focus-visible) .more{rotate:90deg;background:var(--red);color:#021623}
+.filters button,.suggestions button{position:relative}
+.btn,.controls button,.filters button,.suggestions button{isolation:isolate}
+.btn:not(.actions .btn),.controls button,.filters button,.suggestions button{overflow:hidden}
+.btn:not(.actions .btn):before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;transform:translateX(-101%);background:linear-gradient(115deg,transparent 25%,#fff6,transparent 70%)}
+.btn:hover:before{animation:shine .75s}
+.tapLight,.tile .tapLight{padding:0;display:block;position:absolute;width:2px;height:2px;border-radius:50%;pointer-events:none;background:#aff5ff88;z-index:2;transform:translate(-50%,-50%);animation:tap .58s ease-out both}
+.actions .btn .tapLight{display:none}
+@keyframes tap{to{transform:translate(-50%,-50%) scale(170);opacity:0}}
+.finder{transition:box-shadow .3s,border-color .3s}
+.finder:focus-within,.chatBody textarea:focus,.chatBody select:focus{box-shadow:0 0 0 3px #6bcfff20}
+.finder input{background:transparent}
+#quote .modalHead{background:linear-gradient(120deg,#18496266,transparent)}
+#quote .modalFoot{background:#08131f}
+footer .wrap{padding-right:calc(var(--dock) + 15px)}
+/* Floating sales contact and message composer. */
+.chatDock{
+  --dock-right:max(24px,env(safe-area-inset-right));
+  --dock-bottom:var(--safe);
+  position:fixed;z-index:9;right:var(--dock-right);bottom:var(--dock-bottom);
+  width:var(--dock);height:var(--dock);border-radius:50%;
+  display:grid;place-items:center;color:white;border:1px solid #b7ffdbab;
+  background:linear-gradient(145deg,#36e687,#09ac58 80%);
+  box-shadow:0 0 0 5px #2dd7751a,0 5px 28px #001c21a8,0 0 24px #13e77f55;
+  animation:dockIn .68s .36s var(--ease) backwards;
+  transition:right .4s var(--ease),bottom .4s var(--ease),scale .25s,opacity .23s,visibility .23s;
+}
+#home:not(.pastHero) .chatDock{
+  --dock-right:var(--edge);
+  --dock-bottom:max(var(--safe),calc(clamp(640px,100svh,1150px) * .055 - 5px))
+}
+.chatDock:before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #47ff9d;pointer-events:none;animation:echo 3.4s .8s ease-out infinite}
+.chatDock svg{height:59%;width:59%;stroke-width:1.8;filter:drop-shadow(0 1px 1px #07693a40);transition:rotate .34s var(--ease)}
+.chatDock:hover{scale:1.055}
+.chatDock:hover svg{rotate:-10deg}
+.chatDock:active{scale:.95}
+@keyframes dockIn{from{opacity:0;transform:scale(.35) translateY(50px)}64%{transform:scale(1.08)}}
+@keyframes echo{0%{scale:1;opacity:.77}63%,100%{scale:1.46;opacity:0}}
+.dockHint{font-weight:700;white-space:nowrap;position:absolute;bottom:calc(100% + 14px);right:0;display:block;padding:8px 14px;background:#0c2131f7;border:1px solid #76ffc966;border-radius:13px 13px 3px 13px;font-size:.88rem;opacity:0;translate:0 5px;transition:opacity .23s,translate .23s;pointer-events:none}
+@media(hover:hover){.chatDock:hover .dockHint{opacity:1;translate:0 0}}
+.chatDock:focus-visible .dockHint{opacity:1;translate:0 0}
+body:has(dialog[open]) .chatDock,body:has(nav.open) .chatDock{visibility:hidden;opacity:0;pointer-events:none}
+#waPanel{
+  --indent:21px;
+  position:fixed;inset:auto max(18px,env(safe-area-inset-right)) var(--safe) auto;margin:0;
+  width:min(386px,100vw - 36px);max-height:calc(100dvh - var(--safe) - 16px);
+  border:1px solid #63ebbb6b;border-radius:24px;
+  background:linear-gradient(154deg,#102938,#091521 58%,#06141f);
+  box-shadow:0 18px 74px #0009,0 0 45px #33ffb516;
+  transform-origin:bottom right;overflow:auto;color:#f4fffc;color-scheme:dark;
+}
+#waPanel[open]{display:block;animation:chatIn .39s var(--ease)}
+#waPanel.leaving{animation:chatOut .17s ease-in both;pointer-events:none}
+#waPanel::backdrop{background:#01061066;backdrop-filter:blur(3px);animation:fadeIn .3s}
+@keyframes chatIn{from{opacity:0;transform:translateY(14px) scale(.73)}}
+@keyframes chatOut{to{opacity:0;transform:translateY(10px) scale(.91)}}
+@keyframes fadeIn{from{opacity:0}}
+.chatHead{display:flex;align-items:center;gap:12px;padding:20px var(--indent);background:radial-gradient(ellipse at top right,#59ffc522,transparent),linear-gradient(115deg,#0f514b,#06212b);border-bottom:1px solid #50eda233}
+.chatBrand{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1px solid #7efec477;background:#061920;flex:none}
+.chatHead h2{font-size:1.32rem;letter-spacing:-.035em;line-height:1.18}
+.chatHead p{font-size:.84rem;color:#c3e6df;margin-top:3px}
+.chatHead button{margin-left:auto;flex:none;width:37px;height:37px;border-radius:50%;border:1px solid #c4fffd38}
+.chatHead button:hover{background:#c4fffd29}
+.chatHead button svg{width:18px;height:18px}
+.chatBody{padding:18px var(--indent) 19px}
+.chatBody label{font-size:.92rem;margin:15px 0 8px}
+.chatBody label:first-child{margin-top:0}
+.chatBody textarea,.chatBody select{border-color:#a5eeff38;border-radius:13px;background:#04101c;line-height:1.45}
+.chatBody textarea{min-height:94px;max-height:30dvh}
+.chatBody textarea:focus,.chatBody select:focus{border-color:#60f1ae;outline:0}
+.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.suggestions button{font-size:.85rem;line-height:1.2;color:#c2dfdf;padding:8px 10px;border:1px solid #c8f6f739;border-radius:30px;transition:background-color .26s,color .26s,border-color .26s}
+.suggestions button:is(:hover,[aria-pressed=true]){color:#91ffc2;border-color:#43eb9080;background:#27c7811c}
+#openChat{margin-top:17px;width:100%;height:49px;background:var(--green);color:#022117}
+#openChat:hover{background:#83ffb8;box-shadow:0 0 17px #22db7f33}
+#chatHint{font-size:.83rem;line-height:1.44;text-align:center;margin:12px auto 0;max-width:34ch;color:#abc4cb}
+@media(max-width:930px){
+  :root{--dock:54px}
+  #home:not(.pastHero) .chatDock{--dock-bottom:max(var(--safe),calc(100dvh - clamp(640px,88svh,940px) * .945 - 3px))}
+  .controlBlock{margin-right:calc(var(--dock) + 24px)}
+  .controls button{width:43px;height:43px}
+  nav a:after{display:none}
+  .scrollHint{display:none}
+  .halo{width:175%}
+}
+@media(max-width:730px){
+  :root{--dock:50px;--safe:max(19px,env(safe-area-inset-bottom))}
+  .showcase{height:100svh;min-height:570px;max-height:1000px}
+  .showcase h1{top:26.5%}
+  .levitate{width:min(59vw,32svh);top:47.5%}
+  .halo{width:168%}
+  .heroTools{bottom:max(26px,calc(var(--safe) + 5px));display:block}
+  .heroInfo{margin-bottom:25px}
+  .heroInfo h2{font-size:clamp(1.54rem,6.5vw,2rem);margin:6px 0 12px}
+  .controlBlock{display:flex;align-items:center;flex-direction:row-reverse;margin-right:calc(var(--dock) + 26px);gap:19px}
+  .controls{gap:7px}
+  .controls button{height:44px;width:44px}
+  .progress{flex:1;margin:0;gap:7px}
+  .chatDock{--dock-right:18px}
+  #home:not(.pastHero) .chatDock{--dock-right:5vw;--dock-bottom:max(23px,calc(var(--safe) + 2px + 100dvh - 100svh))}
+  .lightPool{width:64%;top:66%}
+  .sky{background-position:54% center;background-size:auto 100%}
+  .showcase:after{background:linear-gradient(0deg,#010611 0%,#0207119c 17%,transparent 39%)}
+  .showcase .r4{top:62%}
+  .spaceDust:after,.dust b:nth-of-type(2n){display:none}
+  .catHeading h1{font-size:clamp(2.9rem,12vw,3.5rem)}
+  .chatBody textarea{font-size:1rem}
+  #waPanel{inset:auto 12px max(12px,env(safe-area-inset-bottom)) 12px;margin-left:auto;width:min(386px,100vw - 24px);--indent:17px}
+  .chatHead{padding-block:16px;gap:10px}
+  .chatHead h2{font-size:1.22rem}
+  .chatHead p{font-size:.8rem}
+  .chatBrand{width:44px;height:44px}
+  .chatBrand img{width:32px;height:auto}
+  .chatBody{padding-block:15px}
+  .label{overflow-wrap:anywhere}
+  .qty,.chosenRow strong{min-width:0}
+  .chosenRow strong{overflow-wrap:anywhere}
+  footer .wrap{padding-right:calc(var(--dock) + 9px)}
+  .catalog{padding-bottom:74px}
+  .heading .link{min-height:44px}
+}
+@media(max-width:730px) and (max-height:720px){
+  .showcase h1{top:25%}
+  .levitate{top:45.5%;width:min(55vw,30svh)}
+  .lightPool{top:62.5%}
+  .heroInfo{margin-bottom:16px}
+  .heroInfo h2{font-size:1.42rem;margin:5px 0 10px}
+  .heroTools{bottom:22px}
+  #home:not(.pastHero) .chatDock{--dock-bottom:max(19px,calc(19px + 100dvh - 100svh))}
+}
+@media(max-width:380px){
+  :root{--dock:47px}
+  .controls button{height:40px;width:40px}
+  .controls{gap:5px}
+  .controlBlock{margin-right:calc(var(--dock) + 17px);gap:12px}
+  .heroInfo h2{font-size:1.38rem}
+  .heading .link{max-width:95px;text-align:right}
+  .chatHead{gap:8px}
+  .chatHead p{font-size:.77rem}
+  .chatHead h2{font-size:1.1rem}
+  .chatHead button{width:32px;height:32px}
+  #waPanel{--indent:13px}
+  .suggestions button{padding:8px;font-size:.8rem}
+  .actions .btn{padding-inline:8px}
+  .tile span{font-size:.89rem}
+}
+@media(max-height:565px) and (max-width:930px){
+  #home:not(.pastHero) .chatDock{--dock-bottom:var(--safe)}
+}
+@media(max-height:550px){
+  #waPanel{--safe:10px}
+  .chatHead{padding-block:11px}
+  .chatBody{padding-block:12px}
+  .chatBody label{margin:10px 0 6px}
+  .chatBody textarea{min-height:80px}
+  #openChat{margin-top:12px;height:45px}
+  #chatHint{margin-top:8px}
+}
+.motionLabel{display:none;margin:0;cursor:pointer;font-weight:400}
+@media(prefers-reduced-motion:reduce){
+  html:not(.allowMotion) :is(.skyTrails,.lightPool i,.runner,.dust),
+  html:not(.allowMotion) .spaceDust:after,html:not(.allowMotion) .chatDock:before{display:none}
+  html:not(.allowMotion) .enter:not(.inView):not(:focus-within){opacity:1;transform:none}
+  html:not(.allowMotion) :is(.product:hover,.tile:hover,.photo:hover img,.product:hover img,.tile:hover img){translate:none;transform:none}
+  html:not(.allowMotion) .featured:hover img{scale:1}
+  html:not(.allowMotion) .controlBlock{position:relative}
+  html:not(.allowMotion) .motionLabel{
+    display:block;position:absolute;bottom:calc(100% + 7px);
+    color:var(--red);font-size:.85rem;left:0;width:100%;text-align:center;
+  }
+  @media(max-width:730px){
+    html:not(.allowMotion) .motionLabel{
+      position:static;width:auto;text-align:left;flex:1;line-height:1.12
+    }
+    html:not(.allowMotion) .progress{display:none}
+  }
+}
