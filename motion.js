@@ -29,8 +29,7 @@
       const p = products[Number(matches[0].dataset.detail)];
       return 'Hi Vyshak, is the ' + p.name + ' in stock? Please share the price.';
     }
-    const subject = query.value.trim().slice(0, 120) ||
-      families[filter] || 'your electrical products';
+    const subject = [brands[$('#maker').value]?.name,families[filter],query.value.trim().slice(0,120)].filter(Boolean).join(' ') || 'your electrical products';
     return 'Hi Vyshak, could you share prices and availability for ' + subject + '?';
   }
   function refreshLink() {
@@ -92,7 +91,7 @@
       el.classList.add('inView');
       reveal.unobserve(el);
     }
-  }, {threshold:0.035});
+  }, {threshold:0.035, rootMargin:"90px 0px"});
   function watch(elements, columns) {
     elements.forEach((el, i) => {
       el.style.setProperty('--stagger', (i % columns) * 55 + 'ms');
@@ -100,10 +99,10 @@
       reveal.observe(el);
     });
   }
-  watch(all('.heading,.photo,.copy,.contact h2,footer .wrap'), 1);
+  watch(all('.heading,.identity,.copy,.portrait,.ownerTitle,.ownerActions,footer .wrap'), 1);
   watch(all('.tile'), innerWidth <= 730 ? 2 : innerWidth <= 1150 ? 3 : 6);
-  watch(all('.contacts > *'), innerWidth <= 730 ? 1 : 4);
-  watch(all('.filters button'), 7);
+  watch(all('.ownerDetails > *'), innerWidth <= 730 ? 1 : 2);
+  watch(all('.maker'), innerWidth<730?2:7);
   const items = $('#items');
   if (items) {
     let cards = [];
@@ -149,7 +148,7 @@
   deck.addEventListener('focusout',reset);
   reduce.addEventListener('change', reset);
   document.addEventListener('pointerdown', event => {
-    const control = event.target.closest('.tile, .product, .controls button, .btn, .filters button, .suggestions button');
+    const control = event.target.closest('.maker, .tile, .product, .controls button, .btn, .filters button, .suggestions button');
     if (!control || !event.isPrimary || event.button!==0 || reduce.matches) return;
     const bounds=control.getBoundingClientRect();
     const spark=document.createElement('span');

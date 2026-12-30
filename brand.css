@@ -1,0 +1,195 @@
+/* The wide masthead shows the two parts of the supplied square artwork side by side. */
+.brand{--wave:95px;gap:8px;flex-shrink:0}
+.brand svg,.logoFull{display:block;height:auto;stroke:none;pointer-events:none}
+.brand .logoWave{width:var(--wave);overflow:hidden}
+.brand .logoType{width:calc(var(--wave) * 1.28)}
+.logoWave{transition:transform .5s var(--ease);transform-origin:50% 54%}
+.brand:is(:hover,:focus-visible) .logoWave{transform:perspective(320px) rotateY(-16deg) scale(1.08)}
+/* Four independent highlights follow the red filaments in the original wave. */
+.currentFlow{fill:none;stroke:#fff7f1;stroke-width:11;stroke-linecap:round;pointer-events:none}
+.currentFlow use{
+  --phase:0s;--start:150px;--end:-1040px;
+  stroke-dasharray:115 1200;stroke-dashoffset:var(--start);
+  animation:vvmCharge 3.45s linear var(--phase) infinite;
+  filter:drop-shadow(0 0 13px #ff1c33)
+}
+.currentFlow .supply{--phase:-.58s;stroke-width:9}
+.currentFlow .second{--phase:.68s}
+.currentFlow .return{--phase:1.28s;stroke-width:9}
+.currentFlow .spark{--start:40px;--end:-1150px;stroke-width:19;stroke-dasharray:12 1200;stroke:white;filter:drop-shadow(0 0 15px #ffb3a9)}
+.logoWave .currentFlow use{stroke-width:17}
+.logoWave .currentFlow .spark{stroke-width:27;stroke-dasharray:20 1200}
+@keyframes vvmCharge{
+  0%{stroke-dashoffset:var(--start);opacity:0}
+  4%,28%{opacity:1}
+  36%,100%{stroke-dashoffset:var(--end);opacity:0}
+}
+.logoWave image,.logoFull image{animation:vvmGlow 3.45s ease-in-out infinite}
+@keyframes vvmGlow{0%,100%{opacity:.88}28%,52%{opacity:1}}
+/* Large animated logo and company information. */
+.about{
+  padding:clamp(40px,5vw,82px) 0;
+  background:radial-gradient(ellipse 45% 100% at 22% 45%,#58162542,transparent),linear-gradient(113deg,#020204 26%,#070b12 65%,#0a1a29);
+  border-color:#ffffff17;overflow:hidden
+}
+.about .lightLine:before{background:linear-gradient(90deg,transparent,#ff415a 80%,#fff,transparent)}
+.about .split{grid-template-columns:47% 1fr;gap:6%}
+.identity{position:relative;width:100%;display:grid;place-items:center;isolation:isolate}
+.emblem{
+  width:min(92%,510px);position:relative;
+  animation:floatMark 6.6s ease-in-out infinite;
+  transition:transform .7s var(--ease)
+}
+.logoFull{width:100%;overflow:hidden}
+@keyframes floatMark{
+  0%,100%{translate:0 1%}
+  50%{translate:0 -2.3%}
+}
+.identity:before,.identity:after{
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse,#e51c3442,transparent 69%);
+  top:0;left:0;right:0;height:70%;opacity:.45;animation:energize 3.45s ease-in-out infinite
+}
+.identity:after{
+  inset:auto 12% -8% 12%;height:10%;opacity:.6;
+  background:radial-gradient(ellipse,#ff8d9d80 0%,#e322395c 8%,#d015301a 40%,transparent 68%);
+  filter:blur(3px);animation-delay:.2s
+}
+@keyframes energize{35%,55%{opacity:1;scale:1.1 1.15}}
+.identity.enter:not(.inView) :is(.emblem,.currentFlow use,image),
+.identity.enter:not(.inView):before,.identity.enter:not(.inView):after{animation-play-state:paused}
+/* Keep direct links and background previews readable before the first animation frame. */
+:is(.contact,.about) .enter:not(.inView){opacity:1;transform:none}
+:is(.contact,.about) .inView{animation:arriveSoft .45s var(--stagger,0ms) var(--ease) backwards}
+@keyframes arriveSoft{from{transform:translateY(10px);opacity:.8}}
+:is(.contact,.about):target .enter{animation:none}
+@media(min-width:851px) and (max-width:1150px){
+  .portrait img{object-position:center}
+}
+@media(min-width:1001px){
+  .waCode{margin-right:56px}
+}
+@media(hover:hover){
+  .identity:hover .emblem{transform:perspective(1000px) rotateY(8deg) rotateX(2deg) scale(1.045)}
+}
+.copy h2{max-width:17ch;text-wrap:balance}
+.copy p a{color:#f4faff;text-decoration:underline;text-decoration-color:#9ddde380;text-underline-offset:4px}
+.copy .btn,.copy .ownerLink{display:inline-flex;vertical-align:middle;margin:15px 20px 0 0}
+.copy .btn{height:50px}
+.copy .ownerLink{height:46px}
+/* Company owner and business card */
+.contact{background:linear-gradient(115deg,#000 25%,#040912 63%,#06111e);overflow:hidden;padding:0}
+.owner{
+  display:grid;position:relative;
+  grid-template-columns:minmax(0,39fr) minmax(0,55fr);
+  grid-template-areas:"photo name" "photo actions" "photo info";
+  column-gap:6%;align-content:center;
+  padding-block:clamp(55px,5vw,90px) clamp(60px,6vw,105px)
+}
+.portrait{
+  grid-area:photo;position:absolute;inset:-10% -5% calc(-1 * clamp(60px,6vw,105px)) -4%;
+  align-self:stretch;overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 13% 82%,transparent)
+}
+.portrait img{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  mask-image:linear-gradient(#000 83%,transparent)
+}
+.ownerTitle{grid-area:name;align-self:center;min-width:0}
+.ownerTitle h2{font-size:clamp(3.2rem,5.4vw,6rem);line-height:1.06;margin:10px 0 6px;letter-spacing:-.055em}
+.ownerTitle p{font-size:clamp(1rem,1.3vw,1.26rem);color:#bdccda}
+.ownerActions{grid-area:actions;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:26px 34px}
+.ownerActions .btn{height:48px;padding:0 21px;font-size:1rem;gap:10px}
+.ownerDetails{grid-area:info;display:grid;grid-template-columns:1fr 1.09fr;gap:24px clamp(22px,3vw,65px)}
+.ownerDetails>div{border-top:1px solid #9ec6e437;padding-top:18px;min-width:0}
+.ownerDetails h3{font:700 1.15rem/1.3 Space,DM,sans-serif;letter-spacing:-.025em;margin-bottom:10px}
+.ownerDetails h3 svg{width:19px;height:19px;stroke-width:1.7}
+.ownerDetails p,.ownerDetails a{color:#c4d2df;line-height:1.8;font-size:1.02rem}
+.ownerDetails span{display:inline-block;width:32px;color:#9bafc6;font-size:.93rem}
+.ownerDetails a{display:block;max-width:100%;width:fit-content;overflow-wrap:anywhere}
+.ownerDetails a:hover,.ownerDetails a:focus-visible{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.ownerDetails a:not(.shopAddress),.ownerDetails p{line-height:2.22}
+.callLine{display:flex;align-items:center;gap:7px}
+.callLine>a+a{position:relative;color:#50eea4;display:grid;place-items:center;width:38px;line-height:1;border-radius:50%}
+.callLine>a+a:before{content:"";position:absolute;inset:-1px -2px}
+.callLine>a+a:hover{color:#6dffb6;background:#35ff9024}
+.callLine svg{width:23px;height:23px}
+.waCode{
+  grid-area:name / name / actions / actions;justify-self:end;align-self:center;display:flex;flex-direction:column;align-items:center;
+  color:var(--muted);font-size:.83rem;gap:8px;text-align:center
+}
+.waCode img{border-radius:13px;background:#fff;transition:transform .35s var(--ease)}
+.waCode:hover img{transform:scale(1.04)}
+.chatBrand{overflow:hidden;background:black}
+.chatBrand img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media(max-width:1150px){
+  .brand{--wave:85px}
+  .owner{grid-template-columns:minmax(0,35fr) minmax(0,61fr);column-gap:4%}
+  .ownerDetails{column-gap:18px}
+  .ownerActions .btn{padding:0 16px}
+  .copy .ownerLink{margin-right:0}
+  .waCode img{width:96px;height:auto}
+}
+@media(max-width:1000px){
+  .waCode{display:none}
+  .ownerDetails{grid-template-columns:1fr 1.12fr}
+  .ownerDetails p,.ownerDetails a{font-size:1rem}
+  .ownerDetails h3{font-size:1.06rem;gap:7px}
+  .ownerDetails a:not(.shopAddress),.ownerDetails p{line-height:2.35}
+  .owner{grid-template-columns:32fr 64fr}
+  .about .split{grid-template-columns:40% 1fr}
+  .portrait{inset:0 -7% 0 -13%;align-self:center;aspect-ratio:3/4}
+}
+@media(max-width:850px){
+  .owner{grid-template-columns:31fr 64fr;column-gap:5%;
+    grid-template-areas:"photo name" "photo actions" "info info";padding-block:45px 54px}
+  .portrait{position:relative;inset:0;width:min(100%,210px);justify-self:center;aspect-ratio:1/1}
+  .portrait img{object-fit:cover;object-position:center 27%;mask-image:none}
+  .portrait{mask-image:none;border-radius:50%;box-shadow:0 0 0 1px #5ee3ff70,0 0 40px #47cfff14}
+  .ownerTitle{align-self:end}
+  .ownerActions{align-self:start;padding-block:20px 0}
+  .ownerDetails{margin-top:36px;gap:24px 6%}
+}
+@media(max-width:730px){
+  .brand{--wave:clamp(54px,17.3vw,77px);gap:4px}
+  .about{padding-block:30px 45px;background:radial-gradient(ellipse 90% 50% at 50% 20%,#55152244,transparent),linear-gradient(#020204 15%,#091622)}
+  .identity{margin-bottom:22px}
+  .emblem{width:min(85%,365px)}
+  .copy .btn,.copy .ownerLink{margin-top:8px}
+  .copy .btn{font-size:.935rem;margin-right:14px;padding-inline:16px}
+  .copy .ownerLink{font-size:.935rem}
+  .ownerActions .btn{font-size:.94rem;padding:0 17px;gap:9px}
+  .ownerDetails{column-gap:22px}
+  .chatHead p{font-size:.785rem}
+}
+@media(max-width:570px){
+  .contact{background:radial-gradient(130% 110% at 0% 0%,#0c1928,#03070e)}
+  .owner{grid-template-areas:"photo name" "actions actions" "info info";grid-template-columns:33fr 62fr;column-gap:5%;padding-block:40px 52px}
+  .portrait{max-width:145px;justify-self:start}
+  .ownerTitle{align-self:center}
+  .ownerTitle h2{font-size:clamp(2rem,9.4vw,3.3rem);margin:6px 0 5px}
+  .ownerTitle p{font-size:1rem;line-height:1.32;text-wrap:balance}
+  .ownerTitle .eyebrow{letter-spacing:1.2px;font-size:.75rem}
+  .ownerTitle .eyebrow:before{width:16px}
+  .ownerActions{gap:10px;display:grid;grid-template-columns:1.1fr 1fr;padding-block:25px 0}
+  .ownerActions .btn{width:100%;padding-inline:6px;gap:8px;font-size:.94rem}
+  .ownerDetails{grid-template-columns:1fr;gap:22px;margin-top:30px}
+  .ownerDetails>div{padding-top:20px}
+  .ownerDetails h3{font-size:1.15rem;margin-bottom:9px}
+  .ownerDetails a:not(.shopAddress),.ownerDetails p{line-height:2.65}
+  .ownerDetails p,.ownerDetails a{font-size:1.07rem}
+  .ownerDetails .callLine{justify-content:space-between;padding-right:12px}
+  .callLine>a+a{background:#37d69014;border:1px solid #36d7994d;height:42px;width:42px}
+  .callLine>a+a:before{inset:-2px}
+}
+@media(max-width:370px){
+  .brand{--wave:15.5vw}
+  .ownerActions .btn{font-size:.88rem;gap:6px}
+  .ownerActions svg{width:17px;height:17px}
+  .ownerTitle p{font-size:.92rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html:not(.allowMotion) .currentFlow,
+  html:not(.allowMotion) .identity:after{display:none}
+  html:not(.allowMotion) .logoWave,html:not(.allowMotion) .identity:hover .emblem{transform:none}
+}

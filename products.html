@@ -6,15 +6,31 @@
 <title>Products | vvmuae.shop | V.V.M Electrical Trading LLC, Deira, Dubai</title>
 <meta name="description" content="Explore light fittings and electrical accessories at V.V.M Electrical Trading LLC on Al Nakheel Road, Deira, Dubai. Ask Vyshak for prices and availability.">
 <meta name="theme-color" content="#030812">
-<link rel="icon" href="assets/logo.svg">
+<link rel="icon" href="assets/logo.svg?v=6" type="image/svg+xml">
+<link rel="preload" href="assets/vvm.webp" as="image">
 <link rel="preload" href="assets/DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="motion.css?v=4">
-<script src="app.js?v=4" defer></script>
-<script src="motion.js?v=4" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="motion.css?v=6">
+<link rel="stylesheet" href="brand.css?v=6">
+<link rel="stylesheet" href="catalog.css?v=6">
+<script src="catalog.js?v=6" defer></script>
+<script src="app.js?v=6" defer></script>
+<script src="motion.js?v=6" defer></script>
 <meta name="color-scheme" content="dark"></head>
 <body id="shop">
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
+<symbol id="contactBook" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.8"/><path d="M2 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1m3-14v7m-3.5-3.5h7"/></symbol>
+<symbol id="office" viewBox="0 0 24 24"><path d="M3 20V6a2 2 0 0 1 2-2h3v16H5a2 2 0 0 1-2-2M8 5h11a2 2 0 0 1 2 2v13H8m3-11h7m-7 4h.1m3.4 0h.1m3.4 0h.1M11 16h.1m3.4 0h.1m3.4 0h.1"/></symbol>
+<defs>
+  <!-- Let the red light from the original artwork blend into the night sky. -->
+  <filter id="blackKey" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3 3 3 0 0"/>
+  </filter>
+  <path id="frontWire" pathLength="1000" d="M469 831 C492 892 494 948 554 947 C622 947 640 813 701 661 S780 498 810 499 C857 499 874 568 890 606"/>
+  <path id="secondWire" pathLength="1000" d="M816 755 C837 808 849 857 896 857 C956 857 976 744 1023 631 S1085 501 1119 501 C1158 501 1177 540 1193 604"/>
+  <path id="entryWire" pathLength="1000" d="M312 485 C403 490 439 552 478 688 S525 830 552 843"/>
+  <path id="exitWire" pathLength="1000" d="M1108 609 C1163 652 1166 797 1210 885 Q1244 954 1327 968"/>
+</defs>
 <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.9"/><path d="m16.6 16.6 5 5"/></symbol>
@@ -30,12 +46,27 @@
 <div class="spaceDust" aria-hidden="true"></div>
 <header>
 <div class="wrap bar">
-<a class="brand" href="index.html" aria-label="V.V.M Electrical Trading LLC home"><img src="assets/logo.svg" width="71" height="48" alt=""><span>V.V.M<small>Electrical Trading LLC</small></span></a>
+<a class="brand" href="index.html" aria-label="V.V.M Electrical Trading LLC home">
+  <svg class="logoWave" aria-hidden="true" viewBox="245 395 1150 660">
+    <image href="assets/vvm.webp" width="1600" height="1600" filter="url(#blackKey)"/>
+    <g class="currentFlow">
+      <use href="#entryWire" class="supply"/>
+      <use href="#frontWire" class="streak"/>
+      <use href="#frontWire" class="spark"/>
+      <use href="#secondWire" class="streak second"/>
+      <use href="#secondWire" class="spark second"/>
+      <use href="#exitWire" class="return"/>
+    </g>
+  </svg>
+  <svg class="logoType" viewBox="420 1117 756 273" aria-hidden="true"><image href="assets/vvm.webp" width="1600" height="1600" filter="url(#blackKey)"/></svg>
+</a>
 <nav id="nav" aria-label="Main">
 <a  href="index.html">Home</a>
 <a class="current" href="products.html">Products</a>
+<a href="index.html#brands">Brands</a>
 <a href="index.html#about">About Us</a>
 <a href="index.html#contact">Contact</a>
+<a class="saveLink" href="assets/Vyshak-VVM.vcf" download="Vyshak-VVM.vcf"><svg aria-hidden="true"><use href="#contactBook"/></svg>Save Contact</a>
 </nav>
 <div class="actions">
 <a href="#search-products" class="icon" aria-label="Search products"><svg><use href="#search"/></svg></a>
@@ -49,18 +80,29 @@
 <main class="catalog wrap">
 <div class="catalogGlow" aria-hidden="true"></div>
 <div class="catHeading"><div><div class="eyebrow">V.V.M Electrical Trading LLC</div><h1>Products</h1></div>
-<div class="finder" id="search-products"><svg><use href="#search"/></svg><input id="query" type="search" aria-label="Search products" placeholder="Search products"></div></div>
-<div class="select categoryPicker"><select aria-label="Product category" id="category"></select><svg><use href="#down"/></svg></div><div class="filters" aria-label="Filter by category"></div>
-<div class="meta"><span id="matches" role="status"></span><span>Illustrative images · Confirm prices and stock with us</span></div>
+<div class="finder" id="search-products"><svg><use href="#search"/></svg><input id="query" type="search" aria-label="Search products" placeholder="Search products or models" maxlength="120"></div></div>
+<div class="tools">
+ <div class="select"><select aria-label="Brand" id="maker"></select><svg><use href="#down"/></svg></div>
+ <div class="select"><select aria-label="Product category" id="category"></select><svg><use href="#down"/></svg></div>
+ <button id="clearFilters" type="button">Clear filters</button>
+</div>
+<div id="brandSource" hidden>
+ <div id="brandImage"></div><div><h2 id="sourceName"></h2><p id="brandInfo"></p></div>
+ <div id="refList" aria-label="Manufacturer catalogues"></div>
+</div>
+<div class="meta"><span id="matches" role="status"></span><span>Illustrative images · Ask us to confirm prices and stock</span></div>
 <div id="items"></div>
-<div id="empty" hidden><h2>No matching products</h2><p>Try another name or ask us about a specific product.</p><button class="btn glass" id="reset">Clear filters</button><button class="btn red" data-quote>Ask for a Quote</button></div>
-</main><footer><div class="wrap"><a href="index.html">vvmuae.shop</a><span>© 2026 V.V.M Electrical Trading LLC</span></div></footer>
+<button class="btn glass" id="loadProducts" hidden>Show more</button>
+<div id="empty" hidden><h2>No matching products</h2><p>Try another name or ask us about a specific product.</p><button class="btn glass" id="reset">Clear filters</button><button class="btn red" id="unknownRequest" data-quote>Ask for a Quote</button></div>
+</main><footer><div class="wrap"><a href="index.html">vvmuae.shop</a><a class="saveLink" href="assets/Vyshak-VVM.vcf" download="Vyshak-VVM.vcf"><svg aria-hidden="true"><use href="#contactBook"/></svg>Save Contact</a><span>© 2026 V.V.M Electrical Trading LLC</span></div></footer>
 <dialog id="detail" aria-labelledby="productTitle"><button class="icon exit" data-close aria-label="Close product details"><svg><use href="#close"/></svg></button>
 <div class="detailLayout">
 <div class="stage"><div class="orbit"></div><img src="assets/downlight.webp" alt=""></div>
 <section><div class="eyebrow" id="family"></div>
 <h2 id="productTitle"></h2>
-<h3>Description</h3><p id="description"></p>
+<p id="description"></p>
+<a class="refLink" id="official" target="_blank" rel="noopener noreferrer" hidden>View manufacturer details ↗</a>
+<div id="optionGroup" hidden><label for="variant">Model or size</label><div class="select"><select id="variant"></select><svg aria-hidden="true"><use href="#down"/></svg></div></div>
 <h3>For a quote</h3><p id="tip"></p>
 <div class="buyRow"><div class="quantity"><button aria-label="Decrease quantity" id="minus">−</button><input id="qty" aria-label="Product quantity" type="number" value="1" min="1" max="999999" required><button aria-label="Increase quantity" id="plus">+</button></div>
 <button class="btn red" id="include">Add to Quote</button></div>
@@ -88,8 +130,8 @@
 </button>
 <dialog id="waPanel" aria-labelledby="chatTitle" aria-describedby="chatHint">
   <div class="chatHead">
-    <span class="chatBrand"><img src="assets/logo.svg" width="38" height="26" alt=""></span>
-    <div><h2 id="chatTitle">Chat with Vyshak</h2><p>V.V.M Electrical Trading LLC</p></div>
+    <span class="chatBrand"><img src="assets/vyshak.webp" width="50" height="50" loading="lazy" alt="Vyshak"></span>
+    <div><h2 id="chatTitle">Chat with Vyshak</h2><p>Owner · V.V.M Electrical Trading LLC</p></div>
     <button class="icon" data-close aria-label="Close WhatsApp chat" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
   </div>
   <div class="chatBody">

@@ -1,29 +1,29 @@
-# V.V.M Electrical Trading LLC
+# V.V.M Electrical Trading LLC · v6
 
-## GitHub Pages-এ আপলোড
+ডিজাইন ও পণ্য তালিকার এই সংস্করণটি Deira, Dubai-এর V.V.M Electrical Trading LLC-এর জন্য। হোমপেজ, আলাদা Products পেজ, অ্যানিমেশন, ছবি, লোগো, ফন্ট ও কন্ট্যাক্ট ফাইল একই প্যাকেজে আছে। চালাতে কোনো API key, ডেটাবেস বা npm install লাগে না।
 
-1. ZIP ফাইলটি Extract করুন। এই ফোল্ডারের ভিতরে `index.html` ও `assets` পাশাপাশি থাকবে।
-2. GitHub repository-তে **Add file → Upload files** খুলুন।
-3. Extract করা ফোল্ডারের ভেতরের সব ফাইল ও `assets` ফোল্ডার একসঙ্গে টেনে দিন। `index.html` যেন repository-র প্রথম স্তরে থাকে। ZIP বা বাইরের ফোল্ডার আপলোড করলে হবে না।
-4. **Commit changes** চাপুন। পুরোনো সাইট আপডেট করলে আগে তার একটি ব্যাকআপ রাখুন। আগে থেকে কাস্টম ডোমেইন সেট করা থাকলে তার `CNAME` ফাইলটি রাখুন।
-5. নতুন সাইটের জন্য **Settings → Pages → Deploy from a branch** বেছে নিন। যে branch-এ ফাইল রেখেছেন (সাধারণত `main`) এবং **/(root)** নির্বাচন করে **Save** দিন। আগেই Pages চালু থাকলে তার প্রকাশিত ফোল্ডারে ফাইল রাখলেই হবে।
-6. প্রকাশ শেষ হলে Pages-এর দেওয়া ঠিকানা খুলুন। হোমপেজ, পণ্যের তালিকা, কোটেশন ও WhatsApp নম্বর দুটো দেখে নিন।
+## GitHub Pages
 
-## অ্যানিমেশন
+1. ZIP Extract করুন। নতুন repository বা আগের সাইটের প্রকাশিত ফোল্ডার খুলুন। পুরোনো সাইট আপডেট করলে ব্যাকআপ রাখুন।
+2. **Add file → Upload files** দিয়ে ভেতরের ফাইলগুলো ও সম্পূর্ণ `assets` ফোল্ডার একসঙ্গে আপলোড করুন। প্রথম স্তরে `index.html` ও `products.html` থাকতে হবে। ZIP নিজে বা বাড়তি ফোল্ডার আপলোড করলে হোমপেজ খুলবে না।
+3. **Commit changes** চাপুন। পুরোনো ডোমেইন ব্যবহার করলে আগে থেকে থাকা `CNAME` ফাইলটি রাখুন। এখানে নতুন ডোমেইনের সেটিং দেওয়া হয়নি।
+4. নতুন Pages সাইটের জন্য **Settings → Pages → Build and deployment → Deploy from a branch** খুলুন। ফাইল রাখা branch (সাধারণত `main`) ও `/(root)` বেছে **Save** দিন। আগেই Pages চালু থাকলে আগের প্রকাশিত branch এবং ফোল্ডার ব্যবহার করুন।
+5. প্রকাশিত ঠিকানায় হোমপেজ থেকে একটি ব্র্যান্ড খুলুন। একটি মডেল খুঁজুন, **Add to Quote** চাপুন এবং **Save Contact** থেকে কন্ট্যাক্ট ফাইল খুলে দেখুন।
 
-- হোমপেজে প্রতি ৫ সেকেন্ডে পণ্য বদলায়। মাউস পণ্যের ওপর রাখলেও অটোপ্লে চলবে। মাঝের Pause বা Play বাটন দিয়ে এটি নিয়ন্ত্রণ করা যায়।
-- ফোন বা কম্পিউটারে Reduce Motion চালু থাকলে **Play animations** চাপলে এই ট্যাবে অ্যানিমেশন শুরু হবে।
-- পপআপ খুললে স্লাইডশো সাময়িক থামবে। পপআপ বন্ধ করলে আবার চলবে, যদি আগে থেকেই Pause করা না থাকে।
+[GitHub Pages-এর নির্দেশিকা](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-## Site files
+## ব্যবহার
 
-- `index.html` contains the home page, category section, shop information and contacts.
-- `products.html` contains the catalogue and search.
-- `app.js` contains the 23 products, six categories, slideshow and quote list.
-- `motion.js` controls the WhatsApp popup, card motion and scroll effects.
-- `style.css` and `motion.css` contain the responsive layout and animations.
-- `assets/` contains local product artwork, logo, QR code, web fonts and license files.
+- `index.html` হোমপেজ। **Brands** থেকে একটি ব্র্যান্ড বেছে নিন বা **Products** খুলুন। ১২টি ক্যাটাগরির ৫৮৪টি লিস্টিংয়ের মধ্যে ৫৬১টি ব্র্যান্ডের পণ্য বা সিরিজ এবং ২৩টি সাধারণ আইটেম। মডেল, রেটিং বা সাইজের ১২৪টি অতিরিক্ত অপশন আছে। এই অপশনগুলো আলাদা লিস্টিং হিসেবে গোনা হয়নি।
+- **Save Contact** থেকে `Vyshak-VVM.vcf` খুলে ফোনে **Add to Contacts** বা **Import** বেছে নিন। ব্রাউজার অথবা ফোনভেদে আগে ফাইলটি ডাউনলোড হতে পারে।
+- মোবাইলে মেনুর ভিতরে ও মালিকের অংশে **Save Contact** আছে। Products পেজেও মেনু ও ফুটারে একই অপশন আছে।
+- **Add to Quote** দিয়ে মডেল ও পরিমাণ যোগ করুন। একই পণ্যের ভিন্ন মডেল আলাদা করে যোগ করা যায়। তালিকাটি ব্রাউজারের চলতি ট্যাবে থাকে। WhatsApp খোলার পর ক্রেতাকে নিজে Send চাপতে হবে। নম্বর, স্টক, মূল্য বা অর্ডার সার্ভার থেকে যাচাই করা হয় না।
+- পণ্যের ছবিগুলো উদাহরণ। যেসব পণ্যে ছবি নেই, সেখানে ব্র্যান্ডের চিহ্ন দেখা যায়। মূল্য, নির্দিষ্ট মডেল ও স্থানীয় সরবরাহ নিশ্চিত করতে Vyshak-এর সঙ্গে যোগাযোগ করুন। লোগো ব্র্যান্ড শনাক্ত করার কাজে ব্যবহৃত হয়েছে। অনুমোদিত পরিবেশক হওয়ার দাবি করা হয়নি।
+- হোমপেজে ৫ সেকেন্ড পরপর স্লাইড বদলায়। ফোনে Reduce Motion চালু থাকলে **Play animations** চাপুন। WhatsApp, Maps ও প্রস্তুতকারকের ওয়েবসাইট খুলতে ইন্টারনেট লাগে।
 
-No build step, external scripts, database or API key is required. All asset paths are relative. Open the extracted index.html for a quick local preview. A published site provides the same browser session across pages so quote selections can follow the visitor.
+## ফাইল
 
-The floating WhatsApp button uses the contact choices in the quote form on each page. The primary number is +971 52 732 8986 and the alternate number is +971 52 654 2779. If these change, update both pages, the contact links, QR code and the defaults in app.js together. Opening WhatsApp prepares a draft. The visitor decides when to send it.
+- `app.js` স্লাইড, সার্চ, পণ্য, ভ্যারিয়েন্ট, কোটেশন এবং যোগাযোগ নিয়ন্ত্রণ করে।
+- `catalog.js` ব্র্যান্ড, উৎস ও পণ্যের ডেটা রাখে। এডিট করার মূল ডেটা এবং পুনরায় তৈরির স্ক্রিপ্ট ChatGPT Resume ZIP-এ আছে।
+- `style.css`, `motion.css`, `brand.css`, `catalog.css` ও `motion.js` সাইটের ডিজাইন ও বিভিন্ন অ্যানিমেশন চালায়।
+- `assets` ফোল্ডারে লোকাল ছবি, ফন্ট, ফন্ট লাইসেন্স ও vCard আছে। সরালে সাইটের অংশগুলো কাজ করবে না।

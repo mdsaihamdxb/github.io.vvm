@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-const families=['Light Fittings','Wires & Cables','Switches & Sockets','Circuit Breakers','LED Strips','Conduits & Fittings'];
+const families=['Light Fittings','Wires & Cables','Switches & Sockets','Circuit Protection','LED Strips & Drivers','Conduits & Fittings','UPS & Power','Smart Controls','Data & USB','Emergency & Safety','Industrial Controls','Lamps & Bulbs'];
 const products=[
  [0,'LED Downlight','downlight','A cylindrical surface-mounted light that directs light down onto a counter, display or walkway. The dark housing frames a reflective inner cone.','Share your preferred wattage, beam angle and light colour.'],
  [1,'Power Cable','coil','An insulated multi-core cable with a protective outer jacket. Request cable by length for a new installation or an existing cable run.','Send the core count, conductor size and total length in metres.'],
@@ -26,6 +26,62 @@ const products=[
  [5,'PVC Conduit','part-14','Lightweight, rigid plastic tubing for organising and enclosing wiring runs.','Share the diameter, wall thickness and required length.'],
  [5,'Conduit Couplings','part-15','Straight fittings for joining two lengths of compatible conduit into a continuous run.','Specify the conduit size, material and connection type.']
 ].map(([family,name,image,description,tip],id)=>({id,family,name,image:'assets/'+image+'.webp',description,tip}));
+// All site assets are relative to the current document, including on project Pages.
+const asset = path => window.vvmAsset ? window.vvmAsset(path) : path;
+const {brands,types,rows}=window.VVM;
+const encodeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const normalize=s=>String(s).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'');
+const brandList=Object.entries(brands);
+const counts={};
+for (const [brand,src,type,title,options,art] of rows) {
+  const [family,,description,tip]=types[type];
+  const b=brands[brand],name=b.name+' · '+title;
+  const rank=counts[brand]||0;
+  products.push({id:products.length,brand,name,title,options,family,art,description,tip,source:b.sources[src],rank});
+  counts[brand]=rank+1;
+}
+const labelFor=(p,v)=>v ? p.name+' · '+v : p.name;
+const indexByLabel=new Map();
+for(const p of products){
+  p.options ||= [];
+  p.keys=[p.name,...p.options.map(v=>labelFor(p,v))];
+  p.keys.forEach(key=>indexByLabel.set(key,p));
+  p.tokens=[normalize(p.name),...p.options.map(normalize)];
+  p.search=normalize([p.name,families[p.family],...p.options,p.description].join(' '));
+}
+// The original marks are shown through rectangular viewports on the uploaded card.
+function badge(k) {
+  const b=brands[k],[x,y,w,h]=b.box;
+  return '<svg class="mark" aria-hidden="true" viewBox="'+b.box.join(' ')+'" style="--ratio:'+w/h+'"><image width="1600" height="965" href="'+asset('assets/brand-card.webp')+'"/></svg>';
+}
+function artwork(p) {
+  if(p.art==='-')return badge(p.brand);
+  if(typeof p.art==='number'){
+    const s=Math.floor(p.art/16),x=(p.art%4)*100/3,y=Math.floor(p.art%16/4)*100/3;
+    return '<i class="sprite" aria-hidden="true" style="background-image:url('+asset('assets/catalog-'+s+'.webp')+');background-position:'+x+'% '+y+'%"></i>';
+  }
+  return '<img loading="lazy" alt="" src="'+asset(p.image||'assets/'+p.art+'.webp')+'">';
+}
+const hasSelection=p=>p.keys.some(k=>selected.has(k));
+const pinArt=['item-0','item-1','item-2','item-3','item-4',32,16,21,19,9,22,1];
+const params=new URLSearchParams(window.vvmSearch??location.search);
+const initialHash=window.vvmHash??location.hash;
+const catalogSections={
+ osr:[[0,'General lighting'],[7,'Automotive'],[8,'Inspection lights']],phi:[[1,'All lighting'],[6,'Indoor'],[4,'Outdoor'],[7,'LED lamps'],[9,'LED electronics']],syl:[[0,'Product catalogue'],[1,'Ranges']],
+ bar:[[1,'Rigid GI fittings'],[2,'UL fittings'],[3,'Utility boxes']],rr:[[0,'Wires & cables'],[17,'Data & communication']],eat:[[0,'Protection'],[1,'Backup & UPS'],[3,'Controls'],[4,'Safety']],
+ leg:[[0,'Product index'],[1,'Distribution'],[2,'Wiring'],[4,'Networks'],[5,'UPS']],mk:[[0,'Wiring devices'],[4,'Cable management']],sch:[[0,'Low voltage'],[2,'Switches & sockets'],[8,'UPS'],[4,'Enclosures']],
+ oly:[[0,'Emergency lighting'],[1,'Spot Light'],[2,'Easy Light']],duc:[[0,'Cable catalogue'],[11,'Low voltage'],[12,'Medium voltage'],[13,'High voltage']],dec:[[1,'PVC systems'],[2,'Metal systems']],
+ hag:[[0,'Product catalogue'],[1,'Protection'],[2,'Wiring'],[3,'Switchgear']],abb:[[0,'Product index'],[1,'MCBs'],[2,'MCCBs'],[4,'Softstarters']]
+};
+if($('#brandGrid')){
+  $('#brandGrid').innerHTML=brandList.map(([k,b],i)=>'<a class="maker" style="--i:'+i+'" href="products.html?brand='+k+'" aria-label="'+encodeText(b.name)+' — '+counts[k]+' products and ranges"><span class="markBox">'+badge(k)+'</span><span class="markNote">'+counts[k]+' listings <b aria-hidden="true">↗</b></span></a>').join('');
+}
+// Alternate product families on the unfiltered page while keeping the three featured items.
+const featuredOrder=['phi','duc','eat','sch','rr','oly','mk','abb','osr','hag','syl','dec','bar','leg'];
+const score=p=>p.brand?3+p.rank*15+featuredOrder.indexOf(p.brand):p.id<3?p.id:17+(p.id-3)*15;
+const catalogue=products.slice().sort((a,b)=>score(a)-score(b));
+
+products.find(p=>p.name==='Metal Conduit').art=32;
 const quote=$('#quote'),details=$('#details'),dialog=$('#detail');
 const selected=new Map();
 // Respect the device setting at startup. The visitor can opt in for this tab.
@@ -54,7 +110,7 @@ window.addEventListener('pageshow', readMotion);
 const motionChange = () => setMotionOverride(false);
 if (systemMotion.addEventListener) systemMotion.addEventListener('change',motionChange);
 else if (systemMotion.addListener) systemMotion.addListener(motionChange);
-const getProduct=name=>products.find(p=>p.name===name);
+const getProduct=name=>indexByLabel.get(name);
 function loadSelection(){
   try{
     const saved=JSON.parse(sessionStorage.getItem('vvmSelection')||'[]');
@@ -70,7 +126,7 @@ function updateCount(){
   try{sessionStorage.setItem('vvmSelection',JSON.stringify([...selected]))}catch{}
   $('.count').hidden=!selected.size;
   $('.count').textContent=selected.size;
-  all('.product').forEach(card=>card.classList.toggle('picked',selected.has(products[+card.dataset.detail].name)));
+  all('.product').forEach(card=>card.classList.toggle('picked',hasSelection(products[+card.dataset.detail])));
 }
 window.addEventListener('pageshow',loadSelection);
 $('#quoteForm').addEventListener('input',()=>{
@@ -93,8 +149,10 @@ function onScroll(){
   document.body.classList.toggle('pastHero',scrollY>Math.min(120,innerHeight*.18));
   let index=0;
   if($('#products').getBoundingClientRect().top<innerHeight*.4)index=1;
-  if($('#about').getBoundingClientRect().top<innerHeight*.4)index=2;
-  if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)index=3;
+  if($('#brands').getBoundingClientRect().top<innerHeight*.4)index=2;
+  if($('#about').getBoundingClientRect().top<innerHeight*.4)index=3;
+  if($('#contact').getBoundingClientRect().top<innerHeight*.4 ||
+    scrollY+innerHeight>=document.documentElement.scrollHeight-3)index=4;
   menu.forEach((el,i)=>el.classList.toggle('current',i===index));
   if(!reduce.matches){
     const y=Math.max(0,Math.min(scrollY,hero.offsetHeight));
@@ -109,14 +167,14 @@ if(hero){
   // Fetch the two upcoming images without waiting for the first slide change.
   for (const product of products.slice(1,3)) {
     const image=new Image();
-    image.src=product.image;
+    image.src=asset(product.image);
   }
   const switchSlide=direction=>{
     slide=(slide+direction+3)%3;
     const product=products[slide];
     const last=figure.lastElementChild;
     const next=new Image();
-    next.src=product.image;next.alt=product.name;
+    next.src=asset(product.image);next.alt=product.name;
     figure.append(next);
     const fx={duration:660,easing:'cubic-bezier(.2,.8,.2,1)'};
     if(!reduce.matches && typeof last.animate==='function'){
@@ -227,7 +285,7 @@ if(hero){
   families.forEach((name,i)=>{
     const a=document.createElement('a');a.className='tile';
     a.href='products.html?category='+i;
-    a.innerHTML='<div><img loading="lazy" src="assets/item-'+i+'.webp" alt=""></div><span>'+name+'</span>';
+    a.innerHTML='<div>'+artwork({art:pinArt[i]})+'</div><span>'+name+'</span>';
     $('.categories').append(a);
   });
 
@@ -238,67 +296,123 @@ window.addEventListener('load',onScroll);
 onScroll();
 const query=$('#query');
 if(query){
-  let filter=-1;
-  const filters=$('.filters');
-  const picker=$('#category');
-  picker.onchange=()=>{filter=Number(picker.value);query.value='';render(true)};
-  ['All Products',...families].forEach((name,i)=>{
-    const btn=document.createElement('button');
-    picker.add(new Option(name,i-1));
-    btn.textContent=name;
-    btn.onclick=()=>{filter=i-1;query.value='';render(true)};
-    filters.append(btn);
-  });
-  function render(save){
-    picker.value=String(filter);
-    if(save && location.protocol!=='file:'){
-      const u=new URL(location.href);
-      u.hash='';u.search='';
-      if(filter>=0)u.searchParams.set('category',filter);
-      if(query.value)u.searchParams.set('q',query.value);
-      history.replaceState(null,'',u);
-    }
-    all('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===filter+1));
-    const words=query.value.trim().toLowerCase().split(/\s+/);
-    const list=products.filter(p=>(filter<0||p.family===filter)&&words.every(w=>(p.name+' '+families[p.family]+' '+p.description).toLowerCase().includes(w)));
-    $('#matches').textContent=list.length+' product'+(list.length===1?'':'s');
-    $('#empty').hidden=list.length>0;
-    $('#items').replaceChildren();
-    for(const [i,p] of list.entries()){
-      const button=document.createElement('button');
-      button.className='product'+(p.id<3?' featureCard':'');
+  const picker=$('#category'),brand=$('#maker'),more=$('#loadProducts'),clear=$('#clearFilters');
+  const source=$('#brandSource');
+  ['All categories',...families].forEach((name,i)=>picker.add(new Option(name,i-1)));
+  brand.add(new Option('All brands',''));
+  [...brandList].sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([k,b])=>brand.add(new Option(b.name,k)));
+  const perPage=24;
+  let matches=[],limit=0;
+  function appendBatch(focus=false){
+    const start=limit;
+    limit=Math.min(limit+perPage,matches.length);
+    for(let i=start;i<limit;i++){
+      const p=matches[i], button=document.createElement('button');
+      button.className='product'+(p.id<3||['strip','downlight'].includes(p.art)?' featureCard':'');
       button.dataset.detail=p.id;
-      button.style.setProperty('--delay',Math.min(i,7)*50+'ms');
-      button.innerHTML='<span class="art"><img loading="lazy" src="'+p.image+'" alt=""></span><span class="label"><small>'+families[p.family]+'</small>'+p.name+'</span><span class="more" aria-hidden="true">+</span>';
+      button.style.setProperty('--delay',Math.min(i-start,7)*45+'ms');
+      const title=encodeText(p.title||p.name);
+      const overline=encodeText(p.brand?brands[p.brand].name:families[p.family]);
+      const note=p.options.length>1?'<span class="optionCount">'+p.options.length+' options</span>':'';
+      button.innerHTML='<span class="art">'+artwork(p)+'</span><span class="label"><small>'+overline+'</small>'+title+note+'</span><span class="more" aria-hidden="true">+</span>';
       $('#items').append(button);
     }
+    more.hidden=limit===matches.length;
+    more.textContent='Show '+Math.min(perPage,matches.length-limit)+' more';
+    $('#matches').textContent=matches.length?(limit<matches.length?limit+' of ':'')+matches.length+' listing'+(matches.length===1?'':'s'):'No results';
     updateCount();
     onScroll();
     $('#items').dispatchEvent(new Event('catalogchange'));
+    if(focus && $('#items').children[start])$('#items').children[start].focus({preventScroll:true});
   }
-  const params=new URLSearchParams(location.search);
-  if(/^[0-5]$/.test(params.get('category')))filter=+params.get('category');
-  query.value=params.get('q')||'';
+  function render(save){
+    const filter=Number(picker.value),key=brand.value;
+    const next=new URLSearchParams();
+    if(key)next.set('brand',key);
+    if(filter>=0)next.set('category',filter);
+    if(query.value)next.set('q',query.value);
+    if(save){
+      if(window.vvmFilters)window.vvmFilters(next.toString());
+      else if(location.protocol!=='file:'){
+        try {const u=new URL(location.href);u.hash='';u.search=next.toString();history.replaceState(null,'',u);}catch{}
+      }
+    }
+    clear.disabled=!next.toString();
+    source.hidden=!key;
+    $('#unknownRequest').textContent=query.value.trim()?'Ask about “'+query.value.trim()+'”':'Ask for a Quote';
+    if(key){
+      const b=brands[key];
+      $('#brandImage').innerHTML=badge(key);
+      $('#sourceName').textContent=b.name;
+      $('#refList').replaceChildren(...catalogSections[key].map(([idx,label])=>{
+        const link=document.createElement('a');
+        link.textContent=label+' ↗';link.href=b.sources[idx];link.target='_blank';link.rel='noreferrer noopener';
+        return link;
+      }));
+      $('#brandInfo').textContent=key==='oly'?'Emergency lighting and safety ranges from Olympia Electronics. Please confirm the maker and model with Vyshak.':key==='osr'?'General lighting via LEDVANCE. Vehicle lighting links appear in each product.':'Explore model numbers, specifications and other variants.';
+    }
+    const terms=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    matches=catalogue.filter(p=>(!key||p.brand===key)&&(filter<0||p.family===filter)&&terms.every(w=>p.search.includes(w)));
+    // Show a mix of representative items first, then the rest of each range.
+    if(key || filter>=0){
+      const seen=new Set(),other=[];
+      matches=matches.filter(p=>{
+        const mark=p.art==='-'?p.brand:p.art??p.image;
+        if(seen.has(mark)||p.art==='-'){other.push(p);return false}
+        seen.add(mark);return true;
+      }).concat(other);
+    }
+    if(terms.length){
+      const rank=p=>terms.reduce((s,w)=>s+(p.tokens.some(v=>v.includes(w))?1:0),0);
+      matches.sort((a,b)=>rank(b)-rank(a));
+    }
+    $('#empty').hidden=!!matches.length;
+    $('#items').replaceChildren();
+    limit=0;appendBatch();
+  }
+  if(brandList.some(([k])=>k===params.get('brand')))brand.value=params.get('brand');
+  if(families[params.get('category')] && /^\d+$/.test(params.get('category')))picker.value=params.get('category');
+  query.value=(params.get('q')||'').slice(0,120);
+  more.onclick=e=>appendBatch(e.detail===0);
+  brand.onchange=picker.onchange=query.oninput=()=>render(true);
+  clear.onclick=$('#reset').onclick=()=>{picker.value='-1';brand.value='';query.value='';render(true);query.focus({preventScroll:true})};
   loadSelection();render(false);
-  query.oninput=()=>render(true);
-  $('#reset').onclick=()=>{filter=-1;query.value='';render(true)};
-  if(location.hash==='#search-products')query.focus({preventScroll:true});
+  if(initialHash==='#search-products')query.focus({preventScroll:true});
   $('.actions .icon').onclick=e=>{e.preventDefault();window.scrollTo(0,0);query.focus({preventScroll:true})};
 }
 let current;
-const qty=$('#qty');
+const qty=$('#qty'),variant=$('#variant');
+function syncOption(){
+  current.name=labelFor(current.item,variant.value);
+  qty.value=selected.get(current.name)||1;
+  $('#include').textContent=selected.has(current.name)?'Update Quote':'Add to Quote';
+}
+variant.onchange=syncOption;
 function viewProduct(id){
-  current=products[id];
-  const {name,image,family,description,tip}=current;
-  $('#productTitle').textContent=name;
-  $('#family').textContent=families[family];
+  const p=products[id],{name,family,description,tip,options}=p;
+  current={item:p,name};
+  $('#productTitle').textContent=p.title||name;
+  $('#family').textContent=(p.brand?brands[p.brand].name+' / ':'')+families[family];
   $('#description').textContent=description;
   $('#tip').textContent=tip;
-  qty.value=selected.get(name)||1;
-  $('#include').textContent=selected.has(name)?'Update Quote':'Add to Quote';
-  $('.stage img').src=image;
-  $('.stage img').alt=name;
-  $('.stage').classList.toggle('premium',id<3);
+  const source=$('#official');
+  source.hidden=!p.source;
+  if(p.source)source.href=p.source;
+  if(p.brand==='oly')$('#description').textContent+=' Olympia Electronics reference. Confirm the maker and code before ordering.';
+  variant.replaceChildren(new Option('Ask for available options',''));
+  options.forEach(v=>variant.add(new Option(v,v)));
+  const terms=(query?.value||'').split(/\s+/).map(normalize).filter(Boolean);
+  const matching=options.filter(v=>terms.some(t=>normalize(v).includes(t)));
+  if(options.length===1)variant.value=options[0];
+  else if(matching.length===1)variant.value=matching[0];
+  else {
+    const chosen=options.filter(v=>selected.has(labelFor(p,v)));
+    if(chosen.length===1&&!selected.has(name))variant.value=chosen[0];
+  }
+  $('#optionGroup').hidden=!options.length;
+  syncOption();
+  $('.stage').innerHTML='<div class="orbit"></div>'+artwork(p)+(p.brand?'<small class="illustration">'+(p.art==='-'?'Brand reference':'Illustrative image')+'</small>':'');
+  $('.stage').classList.toggle('premium',id<3||['strip','downlight'].includes(p.art));
   dialog.showModal();
   dialog.scrollTop=0;
 }
@@ -311,7 +425,7 @@ $('#include').onclick=()=>{
 };
 $('#quick').onclick=()=>{
   if(!qty.reportValidity())return;
-  const msg='Hello V.V.M, please confirm the price and availability of '+current.name+' × '+qty.value+' from vvmuae.shop.';
+  const msg='Hello V.V.M, please confirm the price and availability of '+current.name+' × '+qty.value+'.';
   window.open(whatsAppURL($('#recipient').value,msg),'_blank','noopener,noreferrer');
 };
 function whatsAppURL(phone, text) {
@@ -335,7 +449,16 @@ document.addEventListener('click',e=>{
   if(!t.closest('#menuButton'))toggleMenu(false);
   const item=t.closest('[data-detail]');
   if(item)viewProduct(Number(item.dataset.detail));
-  if(t.closest('[data-quote]'))showQuote();
+  if(t.closest('[data-quote]')){
+    if(t.closest('#unknownRequest')){
+      const line=[brands[$('#maker').value]?.name, families[+$('#category').value],query.value.trim()].filter(Boolean).join(' · ');
+      if(line&&!details.value.includes(line)){
+        details.value=[details.value,line].filter(Boolean).join('\n').slice(0,900);
+        details.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+    }
+    showQuote();
+  }
   if(t.closest('[data-close]'))hide(t.closest('dialog'));
   if(t.matches('dialog')){
     const r=t.getBoundingClientRect();
@@ -349,7 +472,7 @@ function showQuote(){
   selected.forEach((quantity,item)=>{
     const row=document.createElement('div');
     row.className='chosenRow';
-    row.innerHTML='<strong>'+item+'</strong><input aria-label="Quantity for '+item+'" type="number" min="1" max="999999" required value="'+quantity+'"><button type="button" aria-label="Remove '+item+'" class="icon"><svg><use href="#close"/></svg></button>';
+    row.innerHTML='<strong>'+encodeText(item)+'</strong><input aria-label="Quantity for '+encodeText(item)+'" type="number" min="1" max="999999" required value="'+quantity+'"><button type="button" aria-label="Remove '+item+'" class="icon"><svg><use href="#close"/></svg></button>';
     const input=row.querySelector('input');
     input.oninput=()=>{if(input.validity.valid){selected.set(item,input.valueAsNumber);updateCount()}};
     row.lastElementChild.onclick=()=>{selected.delete(item);row.remove();updateCount()};
